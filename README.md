@@ -24,7 +24,7 @@ Double-cliquez sur `install.command`. Il installe `QuickEject.app` dans `~/Appli
 Ou en ligne de commande :
 
 ```bash
-git clone <url-du-dépôt> && cd QuickEject && ./install.command
+git clone https://github.com/aymericdrzs/QuickEject.git && cd QuickEject && ./install.command
 ```
 
 ## Réglage
