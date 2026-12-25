@@ -4,7 +4,8 @@
 set -e
 cd "${0:A:h}"
 APP=build/QuickEject.app
-rm -rf build && mkdir -p $APP/Contents/MacOS
+rm -rf build && mkdir -p $APP/Contents/MacOS $APP/Contents/Resources
+cp AppIcon.icns $APP/Contents/Resources/
 clang -Os -fobjc-arc -flto -mmacosx-version-min=14.0 -arch arm64 -arch x86_64 -Wall -dead_strip \
   -framework AppKit -framework DiskArbitration -framework IOKit -framework ServiceManagement \
   main.m -o $APP/Contents/MacOS/QuickEject
@@ -16,6 +17,7 @@ cat > $APP/Contents/Info.plist <<'EOF'
   <key>CFBundleIdentifier</key><string>local.quickeject</string>
   <key>CFBundleName</key><string>QuickEject</string>
   <key>CFBundleExecutable</key><string>QuickEject</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>

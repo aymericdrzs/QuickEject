@@ -4,7 +4,7 @@ Mini application macOS pour la barre des menus : éjecte les disques externes en
 
 - Natif Objective-C + DiskArbitration : aucun processus externe (`diskutil` n'est pas appelé)
 - ~13 Mo de RAM (le minimum pour une icône de barre des menus), 0 % CPU et 0 réveil au repos
-- Binaire universel Apple Silicon + Intel, macOS 14 ou plus récent, ~140 Ko
+- Binaire universel Apple Silicon + Intel, macOS 14 ou plus récent, ~500 Ko, icône comprise
 
 ## Menu
 
@@ -40,3 +40,4 @@ defaults write local.quickeject groupPrefix "MonPrefixe"
 - `main.m` : tout le code source
 - `build.sh` : compile `build/QuickEject.app`
 - `install.command` : installe et lance l'app
+- `AppIcon.icns` : icône de l'app, générée par `icon.swift` (`swift icon.swift`)
